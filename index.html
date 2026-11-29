@@ -249,7 +249,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:20px 20px 30px}
   <div class="eye">App para negocios</div>
   <h1>Vende. Compra. <em>Controla.</em></h1>
   <p class="lead">Todo tu negocio en el bolsillo: ventas, inventario, caja y ganancia real. <b style="color:var(--ink)">Sin internet. Sin complicarte.</b></p>
-  <div class="cta"><a class="btn" href="#wa">💬 Pídela por WhatsApp</a><a class="btn g" href="#modos">Ver cómo vende ↓</a></div>
+  <div class="cta"><a class="btn apk-link">⬇️ Descargar APK</a><a class="btn g" href="#licencia">🔑 Pedir mi clave</a></div>
   <div class="badges"><span>📴 Sin internet</span><span>🎨 6 temas</span><span>⚡ Venta en 1 toque</span><span>📢 Comparte en redes</span></div>
 </div>
 <div class="trio">
@@ -395,13 +395,14 @@ Repones 10@<span class="m">$35</span>         → máx <span class="m">$35</span
 <div class="eye rv">Cómo se obtiene</div>
 <h2 class="rv">Primero <em>pruébala</em>.</h2>
 <p class="lead rv">Sin compromiso. Si te convence, la activas.</p>
+<a class="btn apk-link" style="margin-top:20px;width:100%;justify-content:center">⬇️ Descargar APK (versión demo)</a>
 <div class="lic">
-<div class="st rv"><b>Demo gratis</b><span>Usa la app completa con tus propios productos y mira cómo vende.</span></div>
-<div class="st rv"><b>Pide tu clave</b><span>Me escribes por WhatsApp y te envío tu clave de activación.</span></div>
-<div class="st rv"><b>Actívala y vende</b><span>Pones la clave, desaparece el modo demo y sigues con tus datos.</span></div>
+<div class="st rv"><b>Descarga la APK</b><span>Instálala y úsala en parte, con tus propios productos. Algunas funciones quedan bloqueadas hasta activar tu clave.</span></div>
+<div class="st rv"><b>Pide tu clave</b><span>Me escribes por WhatsApp con el código de desbloqueo de tu app y te envío tu clave.</span></div>
+<div class="st rv"><b>Desbloquea y vende</b><span>Pones la clave, se desbloquea todo y sigues con tus datos.</span></div>
 </div>
 <div class="rq rv"><b>Para pedir tu clave</b><label>Tu nombre<input id="fNom" type="text" autocomplete="name" placeholder="Opcional"></label><label>Código de desbloqueo de tu app<input id="fCod" type="text" autocapitalize="characters" autocomplete="off" placeholder="Lo ves en la app (modo demo)"></label><small>Tu solicitud se envía por WhatsApp ya redactada, con tu código incluido.</small></div>
-<div class="price rv"><small>Licencia</small><strong id="pr">Consulta el precio</strong><p>Te confirmo el precio y las condiciones por WhatsApp.</p><a class="btn wa-link" target="_blank" rel="noopener">💬 Pedir mi clave</a></div>
+<div class="price rv"><small>Clave de desbloqueo</small><strong id="pr">Consulta el precio</strong><p>Pide tu clave por WhatsApp y desbloquea la app completa.</p><a class="btn wa-link" target="_blank" rel="noopener">💬 Pedir mi clave</a></div>
 </div></section>
 
 <section class="final" id="wa"><div class="wrap">
@@ -422,6 +423,8 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const WA='5358024452';
 /* ▼ PRECIO de la licencia, ej: '$25 USD' (vacío = "Consulta el precio") */
 const PRECIO='$27 USD';
+/* ▼ Página de la ÚLTIMA versión de la APK (GitHub Releases). Se actualiza sola al publicar V_1.2, etc. */
+const APK='https://github.com/lhamat123/BLULEBARPOSS/releases/latest';
 /* ▼ CAPTURAS REALES: pon las imágenes en la carpeta img/ y escribe aquí el nombre. Ej: {h1:'img/inventario.png',h3:'img/caja.png'}
    ids disponibles: h1 h2 h3 (portada) · m0 m1 m2 (modos de venta) · v0 v1 v2 (vistas). Vacío = se usa la réplica interactiva. */
 const SHOTS={};
@@ -443,6 +446,7 @@ function waMsg(){
    +'\nCódigo de desbloqueo de mi app: '+(c.trim()||'(lo envío a continuación)')
    +'\n\nQuedo atento a su respuesta con la clave, el precio y las condiciones. Muchas gracias.';
 }
+$$('.apk-link').forEach(a=>{a.href=APK;a.target='_blank';a.rel='noopener'});
 function waLinks(){$$('.wa-link').forEach(a=>a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(waMsg()))}
 ['fNom','fCod'].forEach(i=>$('#'+i).addEventListener('input',waLinks));waLinks();
 

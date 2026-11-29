@@ -29,7 +29,7 @@ Las versiones de la app (APK) **no se guardan en el código**: se publican como 
 4. En **Build and deployment**: *Source* = **Deploy from a branch**, *Branch* = **main**, carpeta **/ (root)** → **Save**.
 5. Espera 1–2 minutos. Tu página quedará en:
 
-   `https://TU-USUARIO.github.io/NOMBRE-DEL-REPO/`
+   `https://lhamat123.github.io/BLULEBARPOSS/`
 
 Cada vez que subas un cambio a `main`, la página se actualiza sola.
 
@@ -44,6 +44,7 @@ Abre el archivo y busca estas líneas (están marcadas con `▼`):
 | WhatsApp que recibe las solicitudes | `const WA='…'` | `5358024452` (código de país + número, sin `+` ni espacios) |
 | Precio de la licencia | `const PRECIO='…'` | `'$27 USD'` (si lo dejas vacío muestra «Consulta el precio») |
 | Vista previa al compartir el enlace | `og:image` y `twitter:image` (al inicio) | `https://TU-SITIO.netlify.app/preview.png` → cámbialo por tu URL real y sube un `preview.png` de 1200×630 |
+| Enlace de descarga de la APK | `const APK='…'` | `https://github.com/lhamat123/BLULEBARPOSS/releases/latest` (lleva siempre a la última versión publicada) |
 | Capturas reales de la app | `const SHOTS={…}` | vacío (usa las réplicas interactivas) |
 
 Los botones de WhatsApp envían una solicitud formal ya redactada, con el nombre y el **código de desbloqueo** que el cliente escribe en el recuadro «Para pedir tu clave».
@@ -84,15 +85,15 @@ gh release create v1.0.1 BulevarPOS.apk --title "BulevarPOS 1.0.1" --notes "Corr
 ### Enlaces de descarga
 - **Siempre la última versión** (el que debes poner en tu página o enviar a clientes):
 
-  `https://github.com/TU-USUARIO/NOMBRE-DEL-REPO/releases/latest/download/BulevarPOS.apk`
+  `https://github.com/lhamat123/BLULEBARPOSS/releases/latest/download/BulevarPOS.apk`
 
 - Una versión concreta:
 
-  `https://github.com/TU-USUARIO/NOMBRE-DEL-REPO/releases/download/v1.0.0/BulevarPOS.apk`
+  `https://github.com/lhamat123/BLULEBARPOSS/releases/download/v1.0.0/BulevarPOS.apk`
 
 - Lista de todas las versiones:
 
-  `https://github.com/TU-USUARIO/NOMBRE-DEL-REPO/releases`
+  `https://github.com/lhamat123/BLULEBARPOSS/releases`
 
 > Para que cualquiera pueda descargar sin iniciar sesión, el repositorio tiene que ser **público**.
 
