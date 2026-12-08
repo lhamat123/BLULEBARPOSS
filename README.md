@@ -43,7 +43,7 @@ Abre el archivo y busca estas líneas (están marcadas con `▼`):
 |---|---|---|
 | WhatsApp que recibe las solicitudes | `const WA='…'` | `5358024452` (código de país + número, sin `+` ni espacios) |
 | Precio de la licencia | `const PRECIO='…'` | `'$27 USD'` (si lo dejas vacío muestra «Consulta el precio») |
-| Vista previa al compartir el enlace | `og:image` y `twitter:image` (al inicio) | `https://TU-SITIO.netlify.app/preview.png` → cámbialo por tu URL real y sube un `preview.png` de 1200×630 |
+| Vista previa al compartir el enlace | `og-image.jpg` (ya incluida, 1200×630) | Se usa en `og:image` y `twitter:image`. Para cambiarla, sustituye el archivo por otro del mismo tamaño y mismo nombre. |
 | Enlace de descarga de la APK | `const APK='…'` | `https://github.com/lhamat123/BLULEBARPOSS/releases/latest` (lleva siempre a la última versión publicada) |
 | Capturas reales de la app | `const SHOTS={…}` | vacío (usa las réplicas interactivas) |
 
