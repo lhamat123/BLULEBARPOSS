@@ -328,6 +328,13 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:20px 20px 30px}
 .lg{width:15px;height:15px;border-radius:0;object-fit:contain;vertical-align:-3px;margin-right:6px;display:inline-block}
 .logo .lg{border-radius:0}.br .lg{width:24px;height:22px;border-radius:0;margin:0}
 .ph small{display:flex;align-items:center;justify-content:center}.ph small .lg{width:22px;height:20px;margin-right:7px}
+/* ejemplos descargables (del último release) */
+.exh{font-size:19px;margin:24px 0 10px}.exl{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.ex{display:flex;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--card2);border-radius:18px;padding:14px;text-decoration:none;color:var(--ink);transition:transform .15s,border-color .2s}
+.ex:active{transform:scale(.97);border-color:var(--ac)}.ex i{font-style:normal;font-size:28px}.ex span{flex:1;min-width:0}
+.ex b{display:block;font:700 16px 'Syne',sans-serif;line-height:1.2;overflow-wrap:anywhere}.ex small{display:block;overflow-wrap:anywhere;color:var(--mut);font-size:12.5px}
+.ex em{font-style:normal;width:38px;height:38px;border-radius:50%;background:var(--ac);color:var(--on);display:grid;place-items:center;flex:none}
+.exp{color:var(--mut);font-size:13.5px;margin-top:10px}.exp b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -341,7 +348,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:20px 20px 30px}
   <div class="eye">App para negocios</div>
   <h1>Vende. Compra. <em>Controla.</em></h1>
   <p class="lead">Todo tu negocio en el bolsillo: ventas, inventario, caja y ganancia real. <b style="color:var(--ink)">Sin internet. Sin complicarte.</b></p>
-  <div class="cta"><a class="btn apk-link">⬇️ Descargar APK</a><a class="btn g" href="#licencia">🔑 Pedir mi clave</a></div>
+  <div class="cta"><a class="btn apk-link">⬇️ Descargar APK</a><a class="btn g" href="#licencia">🔑 Pedir mi clave</a><a class="btn g" href="#ejemplos">🧪 Ejemplos para probar</a></div>
   <div class="badges"><span>📴 Sin internet</span><span>🎨 6 temas</span><span>⚡ Venta en 1 toque</span><span>📢 Comparte en redes</span></div>
 </div>
 <div class="trio">
@@ -483,6 +490,14 @@ Repones 10@<span class="m">$35</span>         → máx <span class="m">$35</span
 <div class="al rv"><span>💾</span><b>Copia de seguridad</b>Exporta e importa todo. CSV incluido.</div>
 </div></div></section>
 
+<section id="ejemplos"><div class="wrap">
+<div class="eye rv">Datos de muestra</div>
+<h2 class="rv">Pruébala <em>con productos</em>.</h2>
+<p class="lead rv">Escoge un ejemplo, descárgalo y ábrelo en la app.</p>
+<div id="exBox" aria-live="polite"><p class="exp">Cargando ejemplos…</p></div>
+<p class="exp" id="exVer"></p>
+</div></section>
+
 <section id="licencia"><div class="wrap">
 <div class="eye rv">Cómo se obtiene</div>
 <h2 class="rv">Primero <em>pruébala</em>.</h2>
@@ -515,7 +530,8 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const WA='5358024452';
 /* ▼ PRECIO de la licencia, ej: '$25 USD' (vacío = "Consulta el precio") */
 const PRECIO='$27 USD';
-/* ▼ Página de la ÚLTIMA versión de la APK (GitHub Releases). Se actualiza sola al publicar V_1.2, etc. */
+/* ▼ APK: el botón baja directamente el archivo .apk del último release, se llame como se llame.
+   Esta dirección solo se usa si GitHub no responde. */
 const APK='https://github.com/lhamat123/BLULEBARPOSS/releases/latest';
 /* ▼ CAPTURAS REALES: pon las imágenes en la carpeta img/ y escribe aquí el nombre. Ej: {h1:'img/inventario.png',h3:'img/caja.png'}
    ids disponibles: h1 h2 h3 (portada) · m0 m1 m2 (modos de venta) · v0 v1 v2 (vistas). Vacío = se usa la réplica interactiva. */
@@ -538,7 +554,59 @@ function waMsg(){
    +'\nCódigo de desbloqueo de mi app: '+(c.trim()||'(lo envío a continuación)')
    +'\n\nQuedo atento a su respuesta con la clave, el precio y las condiciones. Muchas gracias.';
 }
-$$('.apk-link').forEach(a=>{a.href=APK;a.target='_blank';a.rel='noopener'});
+/* ================= EJEMPLOS: los .json del último release =================
+   Sube los archivos .json a cada release nuevo y aparecen solos. Los que parezcan un respaldo real NO se listan. */
+const REPO='lhamat123/BLULEBARPOSS';
+const EX_NO=/backup|respaldo|pueso_real/i;
+const EX_INFO={'puesto_ejemplo.json':['📊','Puesto de ejemplo'],'bodega.bpos.json':['🍚','Bodega'],
+  'aseo.bpos.json':['🧼','Aseo y belleza'],'cafeteria_sin_cantidades.bpos.json':['☕','Cafetería ♾️ (sin cantidades)']};
+function exItem(a){
+  const dp=/\.bpos\.json$/i.test(a.name), i=EX_INFO[a.name.toLowerCase()];
+  const nom=i?i[1]:a.name.replace(/(\.bpos)?\.json$/i,'').replace(/[_.-]+/g,' ').replace(/^./,c=>c.toUpperCase());
+  const kb=a.size>=1048576?(a.size/1048576).toFixed(1)+' MB':Math.max(1,Math.round(a.size/1024))+' KB';
+  const el=document.createElement('a');el.className='ex';el.href=a.browser_download_url;el.rel='noopener';
+  el.innerHTML='<i></i><span><b></b><small></small></span><em>⬇️</em>';
+  el.querySelector('i').textContent=i?i[0]:(dp?'📦':'📊');
+  el.querySelector('b').textContent=nom;
+  el.querySelector('small').textContent=a.name+' · '+kb;
+  return el;
+}
+function exGrupo(box,titulo,lista,ayuda){
+  if(!lista.length)return;
+  const h=document.createElement('h3');h.className='exh';h.textContent=titulo;
+  const l=document.createElement('div');l.className='exl';lista.forEach(a=>l.appendChild(exItem(a)));
+  const p=document.createElement('p');p.className='exp';p.innerHTML=ayuda;
+  box.append(h,l,p);
+}
+let _rel;
+function ultimoRelease(){
+  return _rel||(_rel=fetch('https://api.github.com/repos/'+REPO+'/releases/latest',{headers:{Accept:'application/vnd.github+json'}})
+    .then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}));
+}
+ultimoRelease().then(rel=>{
+  const apks=(rel.assets||[]).filter(a=>/\.apk$/i.test(a.name));
+  const apk=apks.find(a=>a.name.toLowerCase()==='bposs.apk')||apks[0];
+  if(apk)$$('.apk-link').forEach(a=>a.href=apk.browser_download_url);
+}).catch(()=>{});
+async function cargarEjemplos(){
+  const box=$('#exBox');
+  try{
+    const rel=await ultimoRelease();
+    const js=(rel.assets||[]).filter(a=>/\.json$/i.test(a.name)&&!EX_NO.test(a.name)).sort((a,b)=>a.name.localeCompare(b.name));
+    if(!js.length)throw new Error('sin ejemplos');
+    box.textContent='';
+    exGrupo(box,'🏪 Un negocio completo',js.filter(a=>!/\.bpos\.json$/i.test(a.name)),
+      'En la app: <b>⚙ Configurar → 📥 Importar backup</b>. <b>Reemplaza todos los datos</b> que tengas: no lo hagas en el teléfono donde llevas tu negocio.');
+    exGrupo(box,'🛒 Vender un departamento',js.filter(a=>/\.bpos\.json$/i.test(a.name)),
+      'En la app: <b>Invent. → 📥 Recibir dpto / gestión</b>. No cambia tu inventario.');
+    $('#exVer').textContent='Versión '+rel.tag_name;
+  }catch(e){
+    box.innerHTML='<a class="ex" href="https://github.com/'+REPO+'/releases/latest" target="_blank" rel="noopener"><i>📂</i><span><b>Ver ejemplos en GitHub</b><small>No se pudo cargar la lista aquí. Los archivos están al final de la página, en «Assets».</small></span><em>➜</em></a>';
+  }
+}
+cargarEjemplos();
+
+$$('.apk-link').forEach(a=>{a.href=APK;a.rel='noopener'});
 function waLinks(){$$('.wa-link').forEach(a=>a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(waMsg()))}
 ['fNom','fCod'].forEach(i=>$('#'+i).addEventListener('input',waLinks));waLinks();
 
