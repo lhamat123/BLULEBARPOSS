@@ -558,7 +558,7 @@ function waMsg(){
    Sube los archivos .json a cada release nuevo y aparecen solos. Los que parezcan un respaldo real NO se listan. */
 const REPO='lhamat123/BLULEBARPOSS';
 const EX_NO=/backup|respaldo|pueso_real/i;
-const EX_INFO={'puesto_ejemplo.json':['📊','Puesto de ejemplo'],'bodega.bpos.json':['🍚','Bodega'],
+const EX_INFO={'puesto_ejemplo.json':['📊','Puesto de ejemplo'],'bodega_ejemplo.json':['🍚','Bodega'],'aseo_ejemplo.json':['🧼','Aseo y belleza'],'cafeteria_ejemplo.json':['☕','Cafetería'],'bodega.bpos.json':['🍚','Bodega'],
   'aseo.bpos.json':['🧼','Aseo y belleza'],'cafeteria_sin_cantidades.bpos.json':['☕','Cafetería ♾️ (sin cantidades)']};
 function exItem(a){
   const dp=/\.bpos\.json$/i.test(a.name), i=EX_INFO[a.name.toLowerCase()];
@@ -596,7 +596,7 @@ async function cargarEjemplos(){
     if(!js.length)throw new Error('sin ejemplos');
     box.textContent='';
     exGrupo(box,'🏪 Un negocio completo',js.filter(a=>!/\.bpos\.json$/i.test(a.name)),
-      'En la app: <b>⚙ Configurar → 📥 Importar backup</b>. <b>Reemplaza todos los datos</b> que tengas: no lo hagas en el teléfono donde llevas tu negocio.');
+      'En la app: <b>⚙ Configurar → 📥 Importar backup</b>. <b>Reemplaza todos los datos</b> que tengas: no lo hagas en el teléfono donde llevas tu negocio. Las fechas del ejemplo se ajustan solas para que termine <b>hoy</b>.');
     exGrupo(box,'🛒 Vender un departamento',js.filter(a=>/\.bpos\.json$/i.test(a.name)),
       'En la app: <b>Invent. → 📥 Recibir dpto / gestión</b>. No cambia tu inventario.');
     $('#exVer').textContent='Versión '+rel.tag_name;
